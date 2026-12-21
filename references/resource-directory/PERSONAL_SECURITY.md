@@ -38,6 +38,7 @@ These are not presented as replacements for the original Start.me destinations; 
 
 - YourDigitalRights: https://yourdigitalrights.org/
 - JustDeleteMe: https://justdeleteme.xyz/
+- F*ck Data Brokers: https://databrokers.dev/ — free, MIT-licensed local Python tool for preparing removal requests through your own mailbox; it does not search broker sites or prove deletion. Source: https://github.com/gary23w/f-ck_data_brokers
 - Data Broker Opt-Out directory: https://www.whatismyip.com/data-broker-opt-out/
 - The Security Checklist - data broker opt-out: https://thesecuritychecklist.com/p/opt-out-data-collection.html
 
