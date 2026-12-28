@@ -8,11 +8,11 @@ CyberDatabase is the central home for the m4ckDev cybersecurity learning portfol
 | --- | --- |
 | Local AI model configurations and programming assistants | `AI/models/` |
 | AI security research | `knowledge-base/ai-security/` |
-| Course notes and study resources | `education/` (planned) |
-| Certification study plans and original notes | `certifications/` (planned) |
-| AWS and other cloud security case studies | `cloud-security/` (planned) |
-| Sanitized homelab architecture and observations | `homelab/` (planned) |
-| Reviewed project case studies and reports | `projects/` and `reports/` (planned) |
+| Course notes and study resources | `education/` |
+| Certification study plans and original notes | `certifications/` |
+| AWS and other cloud security case studies | `cloud-security/` |
+| Sanitized homelab architecture and observations | `homelab/` |
+| Reviewed project case studies and reports | `projects/` and `reports/` |
 | Third-party references | `references/`; preserve attribution and applicable licenses |
 | Standalone apps, games, websites, and deployed services | Separate repositories; include only appropriate portfolio summaries |
 
@@ -27,3 +27,7 @@ CyberDatabase is the central home for the m4ckDev cybersecurity learning portfol
 ## First consolidation
 
 [Cod3r](../AI/models/Cod3r/) belongs under AI models, rather than a standalone application repository. Its source snapshot and license are preserved; see its [source record](../AI/models/Cod3r/SOURCE.md).
+
+## Consolidated learning baseline
+
+See the [consolidation register](CONSOLIDATION_REGISTER.md), [master roadmap](../ROADMAP.md) and [monthly schedule](../roadmap/2027-study-schedule.md). The school vault and reviewed workstation/defensive references are now grouped by purpose. Existing repositories remain the source of historical commit ancestry.

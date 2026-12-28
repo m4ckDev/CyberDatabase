@@ -16,6 +16,24 @@
 
 CyberDatabase is the central m4ckDev repository for cybersecurity work. It combines original projects, scripts, labs, defensive and offensive-security references, threat intelligence, automation, AI/security tooling, training material, CyberDeck development, hardware references, a maintained HackTricks source mirror, curated external security-research sources, and direct-link resource directories for training and personal security.
 
+## Start here: Cybersecurity learning portfolio
+
+**[Master Cybersecurity Roadmap (2027–2030)](ROADMAP.md)** — the single baseline for degree coursework, A+/Network+/Security+, TryHackMe, AWS, OffSec and portfolio development.
+
+| Workstream | Open |
+| --- | --- |
+| Monthly and weekly schedule | [2027 execution schedule](roadmap/2027-study-schedule.md) |
+| University coursework | [UAGC degree tracker and study vault](education/UAGC/README.md) |
+| Certification preparation | [Certification tracker](certifications/README.md) |
+| TryHackMe, PortSwigger, HTB, TCM and OffSec | [Training paths and resources](training/README.md) |
+| Evidence and case studies | [Flagship portfolio projects](projects/README.md) |
+| Infrastructure and cloud | [Homelab](homelab/README.md) · [AWS](cloud-security/AWS/README.md) |
+| Defensive learning | [Blue team](blue-team/README.md) · [Security automation](security-automation/README.md) |
+| Weekly review | [Study review template](templates/weekly-study-review.md) |
+| Repository decisions | [Consolidation register](docs/CONSOLIDATION_REGISTER.md) |
+
+All targets are planned unless verified. The portfolio uses original, sanitized evidence and approved learning environments. Apps and independent deployments remain in separate repositories.
+
 ## Repository Map
 
 | Area | Purpose |

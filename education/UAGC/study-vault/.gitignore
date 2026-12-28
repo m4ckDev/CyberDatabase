@@ -1,0 +1,52 @@
+# Local-only material and raw lab evidence
+private-local/
+raw-evidence/
+captures/
+exports/
+secrets/
+*.pcap
+*.pcapng
+*.cap
+*.har
+*.evtx
+*.log
+*.sqlite
+*.sqlite3
+*.kdbx
+*.ovpn
+*.rdp
+
+# Credentials, keys, and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa*
+id_ed25519*
+*.tfstate
+*.tfstate.*
+credentials.json
+service-account*.json
+auth.json
+secrets.yml
+secrets.yaml
+
+# Obsidian: share only the reviewed, portable settings
+/.obsidian/*
+!/.obsidian/app.json
+!/.obsidian/core-plugins.json
+!/.obsidian/templates.json
+.trash/
+
+# Editor and OS state
+/.vscode/*
+!/.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
