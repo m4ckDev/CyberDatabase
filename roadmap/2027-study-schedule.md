@@ -79,3 +79,20 @@ Use [weekly review](../templates/weekly-study-review.md) and [course tracker](..
 | 2030 Q4 | Career launch and reassessment | Target-role learning plan | Resume and validated body of work |
 
 The [master roadmap](../ROADMAP.md) contains detailed phase gates. If degree completion moves to a later date, keep the university workload protected and rebaseline these quarters.
+
+## GitHub monthly sprint issues
+
+- [2027-01 — Jan](https://github.com/m4ckDev/CyberDatabase/issues/11)
+- [2027-02 — Feb](https://github.com/m4ckDev/CyberDatabase/issues/18)
+- [2027-03 — Mar](https://github.com/m4ckDev/CyberDatabase/issues/12)
+- [2027-04 — Apr](https://github.com/m4ckDev/CyberDatabase/issues/9)
+- [2027-05 — May](https://github.com/m4ckDev/CyberDatabase/issues/14)
+- [2027-06 — Jun](https://github.com/m4ckDev/CyberDatabase/issues/19)
+- [2027-07 — Jul](https://github.com/m4ckDev/CyberDatabase/issues/15)
+- [2027-08 — Aug](https://github.com/m4ckDev/CyberDatabase/issues/20)
+- [2027-09 — Sep](https://github.com/m4ckDev/CyberDatabase/issues/10)
+- [2027-10 — Oct](https://github.com/m4ckDev/CyberDatabase/issues/16)
+- [2027-11 — Nov](https://github.com/m4ckDev/CyberDatabase/issues/17)
+- [2027-12 — Dec](https://github.com/m4ckDev/CyberDatabase/issues/13)
+
+Close each issue only after completing its evidence checklist, or record a clear deferral and move unfinished work into the next month's issue.
