@@ -20,7 +20,7 @@ CyberDatabase is the central m4ckDev repository for cybersecurity work. It combi
 
 | Area | Purpose |
 |---|---|
-| `AI/` | AI, LLM, agent-skill and AI-assisted security tooling, including the Claude Skills collection |
+| [`AI/`](AI/) | AI, LLM and agent-skill resources, including [Cod3r](AI/models/Cod3r/) and the Claude Skills collection |
 | `CyberDeck/` | CyberDeck platform, API, UI, deployment and operations |
 | `RaspberryCommandCenter/` | Raspberry Pi command-center and security tooling |
 | `hardware/` | Cybersecurity hardware purchasing/reference directory covering vendors and specific lab/security devices |
@@ -78,6 +78,9 @@ The associated technical material lives under `knowledge-base/hardware-iot/`.
 ## AI Hub
 
 `AI/` is the dedicated home for artificial-intelligence and LLM-related CyberDatabase material.
+
+- [`AI/models/Cod3r/`](AI/models/Cod3r/) is the local Ollama coding mentor and its Python/C++ knowledge base.
+- [Repository organization](docs/REPOSITORY_ORGANIZATION.md) defines which materials belong in this hub and which remain standalone.
 
 - `AI/Claude-Skills/` contains a complete synchronized snapshot of `m4ckDev/Claude-skills`.
 - The synchronization preserves the original skill definitions, plugin metadata, templates, README files, per-skill licenses, and `THIRD_PARTY_NOTICES.md`.
