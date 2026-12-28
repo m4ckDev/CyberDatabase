@@ -4,6 +4,8 @@ The `AI/` directory centralizes CyberDatabase material related to artificial int
 
 ## Current contents
 
+- [`models/Cod3r/`](models/Cod3r/) — a local Ollama coding mentor for secure Python and C++ development; includes its model configuration and programming knowledge base.
+
 - `Claude-Skills/` — complete synchronized snapshot of `m4ckDev/Claude-skills`, including its skill definitions, plugin metadata, templates, licenses, and third-party notices.
 
 ## Related CyberDatabase material
