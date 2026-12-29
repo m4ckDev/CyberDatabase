@@ -54,3 +54,7 @@ tcp.port == <PORT>
 ```
 
 > Replace placeholders with values from your authorized environment.
+
+## Metasploit Framework
+
+[Reviewed Metasploit study guides and cheat sheets](../blue-team/metasploit-research/Cheat-Sheets/README.md)

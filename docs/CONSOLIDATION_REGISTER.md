@@ -11,7 +11,7 @@
 | NetworkAuditToolkit | Partial migration; deletion pending | [Defensive guide collection](../blue-team/network-audit-guides/) — five guides and license; original executable components are not consolidated |
 | NULLWAVE | Separate application | [Defensive telemetry case-study plan](../projects/wireless-device-telemetry.md); no device-control code consolidated |
 | GooglePixel | Partial migration; deletion pending | [Device engineering case-study plan](../projects/mobile-device-engineering.md); no wireless research tooling consolidated |
-| Metasploit-Ev3rything | Partial migration; deletion pending | [Defensive assessment research](../blue-team/metasploit-research/) — three reviewed documents; operational tooling excluded |
+| Metasploit-Ev3rything | Partial migration; deletion pending | [Defensive assessment research](../blue-team/metasploit-research/) — 15 reviewed study and defensive guides, plus navigation; operational tooling and private research material excluded |
 | Android_Custom_Offensive_Security | Redundant; deletion candidate | Only a GitHub Sponsors funding file, identical to the flagship's root funding file; one source commit: `4ce26981c969ba259498e4b5fde7a3d6060c4965`. No substantive project content. |
 | m4ckDev | Profile | Point to the flagship roadmap and projects |
 | CarrySplit, LumaLilt, NudgList | Separate | Standalone apps |
