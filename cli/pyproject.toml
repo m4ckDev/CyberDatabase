@@ -5,14 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cyberdb"
 version = "0.3.0"
-description = "CyberDatabase command-line interface"
+description = "CyberDatabase cross-platform security operations CLI"
 requires-python = ">=3.10"
 authors = [{name = "m4ckDev"}]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 dependencies = []
 
 [project.urls]
 Homepage = "https://github.com/m4ckDev/CyberDatabase"
 Repository = "https://github.com/m4ckDev/CyberDatabase"
+Issues = "https://github.com/m4ckDev/CyberDatabase/issues"
 
 [project.scripts]
 cyberdb = "cyberdb.cli:main"

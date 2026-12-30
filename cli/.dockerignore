@@ -1,5 +1,7 @@
 *
 !pyproject.toml
+!LICENSE
+!NOTICE
 !src/
 !src/**
 

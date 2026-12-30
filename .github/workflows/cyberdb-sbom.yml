@@ -1,0 +1,88 @@
+name: CyberDB Supply Chain SBOM
+
+on:
+  push:
+    branches:
+      - main
+      - "dev/**"
+    tags:
+      - "v*"
+    paths:
+      - "cli/**"
+      - ".github/workflows/cyberdb-sbom.yml"
+
+  pull_request:
+    paths:
+      - "cli/**"
+      - ".github/workflows/cyberdb-sbom.yml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-sbom:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout CyberDatabase
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            cli
+
+      - name: Build CyberDB image
+        run: |
+          docker build -t cyberdb:sbom -f cli/Dockerfile cli
+          mkdir -p artifacts
+
+      - name: Generate SPDX SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          image: cyberdb:sbom
+          format: spdx-json
+          output-file: artifacts/cyberdb.spdx.json
+          upload-artifact: false
+          upload-release-assets: false
+          dependency-snapshot: false
+
+      - name: Validate SBOM
+        run: |
+          python3 - <<'PY'
+          import json
+
+          with open("artifacts/cyberdb.spdx.json") as file:
+              data = json.load(file)
+
+          assert data["spdxVersion"].startswith("SPDX-")
+          assert isinstance(data["packages"], list)
+          assert len(data["packages"]) > 0
+          assert any(
+              package.get("name", "").lower() == "cyberdb"
+              for package in data["packages"]
+          )
+
+          print("SBOM validation passed.")
+          print(f"Packages identified: {len(data['packages'])}")
+          PY
+
+      - name: Record build metadata
+        run: |
+          echo "Commit: $(git rev-parse HEAD)" > artifacts/build-info.txt
+
+          docker image inspect cyberdb:sbom \
+            --format 'Image ID: {{.Id}}' \
+            >> artifacts/build-info.txt
+
+      - name: Generate artifact checksums
+        working-directory: artifacts
+        run: sha256sum cyberdb.spdx.json build-info.txt > SHA256SUMS
+
+      - name: Upload supply chain artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyberdb-sbom-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/
+          retention-days: 90
+          if-no-files-found: error
