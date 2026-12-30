@@ -27,7 +27,7 @@ jobs:
       - name: Prepare directories
         run: |
           set -euo pipefail
-          mkdir -p AI/Claude-Skills imports references/hacktricks-upstream knowledge-base/hacktricks-derived
+          mkdir -p AI/Claude-Skills references/hacktricks-upstream knowledge-base/hacktricks-derived
 
       - name: Sync public m4ckDev cybersecurity repositories
         shell: bash
@@ -47,15 +47,6 @@ jobs:
           }
 
           sync_repo "m4ckDev/Claude-skills" "AI/Claude-Skills"
-          sync_repo "m4ckDev/Offensive-Security" "imports/Offensive-Security"
-          sync_repo "m4ckDev/deepdarkCTI" "imports/deepdarkCTI"
-          sync_repo "m4ckDev/waasa-hacker-tool" "imports/waasa-hacker-tool"
-          sync_repo "m4ckDev/Pycharm-projects" "imports/Pycharm-projects"
-          sync_repo "m4ckDev/PowerShell-OpsKit" "imports/PowerShell-OpsKit"
-          sync_repo "m4ckDev/multi-llm-router" "imports/multi-llm-router"
-          sync_repo "m4ckDev/cyber-games-powershell" "imports/cyber-games-powershell"
-          sync_repo "m4ckDev/01-cyber-range-blue-team" "imports/01-cyber-range-blue-team"
-          sync_repo "m4ckDev/02-soc-analyst-simulator" "imports/02-soc-analyst-simulator"
 
       - name: Mirror HackTricks source
         shell: bash
@@ -94,7 +85,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add AI imports references/hacktricks-upstream knowledge-base/hacktricks-derived/UPSTREAM_INDEX.md
+          git add AI references/hacktricks-upstream knowledge-base/hacktricks-derived/UPSTREAM_INDEX.md
           if git diff --cached --quiet; then
             echo "No synchronization changes detected."
             exit 0

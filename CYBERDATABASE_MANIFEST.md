@@ -78,25 +78,26 @@ The synchronization workflow imports the complete public `m4ckDev/Claude-skills`
 
 This location preserves the original repository structure, skill definitions, plugin metadata, templates, README files, per-skill licenses, and `THIRD_PARTY_NOTICES.md`. The synchronized source should remain intact so attribution and third-party licensing stay associated with the relevant files.
 
-Related AI material includes `imports/multi-llm-router/` and CyberDatabase-authored AI security material under `knowledge-base/ai-security/`.
+Related AI material includes `AI/multi-llm-router/` and CyberDatabase-authored AI security material under `knowledge-base/ai-security/`.
 
-## Public repositories consolidated automatically
+## Consolidated public repositories
 
-The synchronization workflow imports complete snapshots of these public repositories under `imports/`:
+| Original Repository | Current Location |
+|---|---|
+| 01-cyber-range-blue-team | [`labs/blue-team/01-cyber-range-blue-team/`](labs/blue-team/01-cyber-range-blue-team/) |
+| 02-soc-analyst-simulator | [`labs/soc/02-soc-analyst-simulator/`](labs/soc/02-soc-analyst-simulator/) |
+| Offensive-Security | [`red-team/Offensive-Security/`](red-team/Offensive-Security/) |
+| PowerShell-OpsKit | [`scripts/powershell/PowerShell-OpsKit/`](scripts/powershell/PowerShell-OpsKit/) |
+| Pycharm-projects | [`projects/python/Pycharm-projects/`](projects/python/Pycharm-projects/) |
+| cyber-games-powershell | [`training/games/cyber-games-powershell/`](training/games/cyber-games-powershell/) |
+| deepdarkCTI | [`references/threat-intelligence/deepdarkCTI/`](references/threat-intelligence/deepdarkCTI/) |
+| multi-llm-router | [`AI/multi-llm-router/`](AI/multi-llm-router/) |
+| waasa-hacker-tool | [`projects/waasa-hacker-tool/`](projects/waasa-hacker-tool/) |
+| Metasploit-Ev3rything | [`Metasploit/`](Metasploit/) |
 
-- `m4ckDev/Offensive-Security`
-- `m4ckDev/deepdarkCTI`
-- `m4ckDev/waasa-hacker-tool`
-- `m4ckDev/Pycharm-projects`
-- `m4ckDev/PowerShell-OpsKit`
-- `m4ckDev/multi-llm-router`
-- `m4ckDev/cyber-games-powershell`
-- `m4ckDev/01-cyber-range-blue-team`
-- `m4ckDev/02-soc-analyst-simulator`
+Each project retains its own directory, documentation, provenance and applicable licensing. The original repositories can be archived after migration verification.
 
-Each imported repository remains in its own directory so its documentation, notices, and license files remain associated with the original project.
-
-`Pycharm-projects` is retained because it contains scripting, automation, log-analysis and cybersecurity learning material. `multi-llm-router` is retained as AI/automation infrastructure that can support security research and CyberDatabase workflows.
+The Metasploit repository includes its imported main-branch commit history, with one missing file subsequently removed. Other consolidated projects originated as synchronized snapshots.
 
 ## HackTricks mirror
 
@@ -127,76 +128,27 @@ This prevents accidental publication of material that was intentionally stored p
 
 ## Repository layout
 
-```text
-CyberDatabase/
-├── AI/
-│   ├── README.md
-│   └── Claude-Skills/
-├── CyberDeck/
-├── RaspberryCommandCenter/
-├── cheatsheets/
-├── docs/
-├── hardware/
-│   └── README.md
-├── knowledge-base/
-│   ├── README.md
-│   ├── methodology/
-│   ├── networking/
-│   ├── services-and-protocols/
-│   ├── web-security/
-│   ├── linux/
-│   ├── windows/
-│   ├── active-directory/
-│   ├── cloud/
-│   ├── containers-kubernetes/
-│   ├── mobile/
-│   ├── reverse-engineering/
-│   ├── binary-exploitation/
-│   ├── forensics/
-│   ├── malware-analysis/
-│   ├── osint/
-│   ├── threat-intelligence/
-│   ├── blue-team/
-│   ├── red-team/
-│   ├── detection-engineering/
-│   ├── incident-response/
-│   ├── cryptography/
-│   ├── hardware-iot/
-│   ├── wireless/
-│   ├── ai-security/
-│   └── reporting-remediation/
-├── imports/
-│   ├── Offensive-Security/
-│   ├── deepdarkCTI/
-│   ├── waasa-hacker-tool/
-│   ├── Pycharm-projects/
-│   ├── PowerShell-OpsKit/
-│   ├── multi-llm-router/
-│   ├── cyber-games-powershell/
-│   ├── 01-cyber-range-blue-team/
-│   └── 02-soc-analyst-simulator/
-├── references/
-│   ├── hacktricks-upstream/
-│   ├── resource-directory/
-│   │   ├── README.md
-│   │   ├── TRAINING.md
-│   │   └── PERSONAL_SECURITY.md
-│   ├── startme/
-│   │   ├── README.md
-│   │   ├── SOURCES.json
-│   │   ├── CYBERSEC_TOOLS.md
-│   │   ├── OSINT_DARKWEB_RUSSIA.md
-│   │   └── ULTIMATE_OSINT_COLLECTION_2022-03-26.md
-│   ├── security-research/
-│   │   ├── README.md
-│   │   ├── payloads-site/
-│   │   └── vx-underground/
-│   └── threat-intelligence/
-│       └── DARK_WEB_WATCHLIST.md
-├── replit-cyberops/
-└── wifi-sentinel/
-```
+- `AI/` — AI models, tools and infrastructure
+- `CyberDeck/` — CyberDeck platform
+- `Metasploit/` — Dedicated Metasploit documentation
+- `RaspberryCommandCenter/` — Raspberry Pi projects
+- `blue-team/` — Defensive security
+- `red-team/` — Authorized security research
+- `labs/` — Cybersecurity labs and simulations
+- `knowledge-base/` — Technical reference material
+- `education/` — University coursework
+- `certifications/` — Certification preparation
+- `training/` — Training resources
+- `scripts/` — Scripts and automation
+- `projects/` — Development projects
+- `references/` — External research and reference material
+- `homelab/` — Infrastructure and lab documentation
+- `cloud-security/` — Cloud security
+- `cheatsheets/` — Quick references
+- `hardware/` — Hardware documentation
+- `docs/` — Repository documentation
 
 ## Synchronization
 
-`.github/workflows/sync-cyber-resources.yml` refreshes the Claude Skills snapshot, public project snapshots, and HackTricks mirror. Generated synchronization commits are made by GitHub Actions and are prevented from recursively re-running the same import job.
+`.github/workflows/sync-cyber-resources.yml` refreshes the Claude Skills snapshot and HackTricks mirror. Generated synchronization commits are made by GitHub Actions and are prevented from recursively re-running the same import job.
+

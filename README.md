@@ -47,7 +47,7 @@ All targets are planned unless verified. The portfolio uses original, sanitized 
 | `cheatsheets/` | Fast command, protocol and tool references |
 | `docs/` | CyberDatabase documentation |
 | `knowledge-base/` | Original and expanded CyberDatabase cybersecurity field manual |
-| `imports/` | Complete snapshots of related public m4ckDev cybersecurity, scripting and automation repositories |
+| `Metasploit/` | Dedicated Metasploit knowledge base and lab documentation |
 | `references/hacktricks-upstream/` | Full upstream HackTricks source mirror with provenance kept intact |
 | `references/security-research/` | Curated external research sources, including Payloads.site and vx-underground |
 | `references/resource-directory/` | Direct-link training, personal-security, and OSINT resource indexes |
@@ -102,7 +102,7 @@ The associated technical material lives under `knowledge-base/hardware-iot/`.
 
 - `AI/Claude-Skills/` contains a complete synchronized snapshot of `m4ckDev/Claude-skills`.
 - The synchronization preserves the original skill definitions, plugin metadata, templates, README files, per-skill licenses, and `THIRD_PARTY_NOTICES.md`.
-- `imports/multi-llm-router/` remains available as related multi-provider LLM infrastructure.
+- `AI/multi-llm-router/` remains available as related multi-provider LLM infrastructure.
 - CyberDatabase-authored AI/LLM security research belongs under `knowledge-base/ai-security/` or in an appropriate original project under `AI/`.
 
 ## Knowledge Base Coverage
@@ -137,21 +137,24 @@ External malware binaries are not mirrored into CyberDatabase; research indexes,
 
 ## Consolidated Public Projects
 
-The automated synchronization workflow keeps complete snapshots of the following related public repositories inside `imports/`:
+Related repositories are permanently organized by category.
 
-- Offensive-Security
-- deepdarkCTI
-- waasa-hacker-tool
-- Pycharm-projects
-- PowerShell-OpsKit
-- multi-llm-router
-- cyber-games-powershell
-- 01-cyber-range-blue-team
-- 02-soc-analyst-simulator
+| Original Repository | Current Location |
+|---|---|
+| 01-cyber-range-blue-team | [`labs/blue-team/01-cyber-range-blue-team/`](labs/blue-team/01-cyber-range-blue-team/) |
+| 02-soc-analyst-simulator | [`labs/soc/02-soc-analyst-simulator/`](labs/soc/02-soc-analyst-simulator/) |
+| Offensive-Security | [`red-team/Offensive-Security/`](red-team/Offensive-Security/) |
+| PowerShell-OpsKit | [`scripts/powershell/PowerShell-OpsKit/`](scripts/powershell/PowerShell-OpsKit/) |
+| Pycharm-projects | [`projects/python/Pycharm-projects/`](projects/python/Pycharm-projects/) |
+| cyber-games-powershell | [`training/games/cyber-games-powershell/`](training/games/cyber-games-powershell/) |
+| deepdarkCTI | [`references/threat-intelligence/deepdarkCTI/`](references/threat-intelligence/deepdarkCTI/) |
+| multi-llm-router | [`AI/multi-llm-router/`](AI/multi-llm-router/) |
+| waasa-hacker-tool | [`projects/waasa-hacker-tool/`](projects/waasa-hacker-tool/) |
+| Metasploit-Ev3rything | [`Metasploit/`](Metasploit/) |
 
-The Claude Skills repository is synchronized separately to `AI/Claude-Skills/` so AI material has a dedicated top-level location.
+Original documentation, notices and licenses remain with their respective projects. These consolidated projects are no longer automatically synchronized from their original repositories.
 
-Local README, notice and license files remain with each synchronized project.
+Claude Skills and HackTricks retain separate synchronization workflows.
 
 ## HackTricks Reference Mirror
 
@@ -240,3 +243,4 @@ Third-party material remains subject to its original license and attribution req
 **Built and maintained by [m4ckDev](https://github.com/m4ckDev)**
 
 </div>
+
