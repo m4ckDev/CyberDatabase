@@ -16,13 +16,15 @@
 
 CyberDatabase is the central m4ckDev repository for cybersecurity work. It combines original projects, scripts, labs, defensive and offensive-security references, threat intelligence, automation, AI/security tooling, training material, CyberDeck development, hardware references, a maintained HackTricks source mirror, curated external security-research sources, and direct-link resource directories for training and personal security.
 
-## CyberDB CLI
+## CyberDB CLI — Security Operations Console
 
-The official command-line interface for CyberDatabase.
+Practical, cross-platform cybersecurity utilities with an interactive
+terminal dashboard.
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue)
+![Version](https://img.shields.io/badge/version-0.3.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![CLI Tests](https://github.com/m4ckDev/CyberDatabase/actions/workflows/cyberdb-cli.yml/badge.svg)
+![Docker Tests](https://github.com/m4ckDev/CyberDatabase/actions/workflows/cyberdb-docker.yml/badge.svg)
 
 ### Quick Start
 
@@ -30,12 +32,21 @@ The official command-line interface for CyberDatabase.
 git clone https://github.com/m4ckDev/CyberDatabase.git
 cd CyberDatabase
 python -m pip install -e ./cli
+cyberdb dashboard
+```
+
+### Docker Deployment
+
+```bash
+docker compose -f cli/compose.yaml build
+docker compose -f cli/compose.yaml run --rm cyberdb dashboard
 ```
 
 ### Available Commands
 
 | Command | Description |
 |---|---|
+| `cyberdb dashboard` | Interactive security console |
 | `cyberdb version` | Display current version |
 | `cyberdb doctor` | System diagnostics |
 | `cyberdb tools` | Browse security resources |
@@ -44,19 +55,20 @@ python -m pip install -e ./cli
 | `cyberdb search` | Search the knowledge base |
 | `cyberdb hash` | Generate and verify file hashes |
 | `cyberdb baseline` | Directory integrity monitoring |
-| `cyberdb audit` | Windows security auditing |
+| `cyberdb audit` | Windows, Linux, and macOS security auditing |
 | `cyberdb logs` | Windows and Wazuh log analysis |
 
-### What's New in v0.2.0
+### What's New in v0.3.0
 
-- SHA-256 and SHA-512 file integrity verification
-- Directory integrity monitoring and change detection
-- Windows security configuration audits
-- Windows authentication event analysis
-- Wazuh alert severity analysis
-- Structured JSON reporting
-- Configurable repository discovery
-- 38 automated tests
+- Interactive, responsive terminal dashboard
+- Docker and Docker Compose deployment
+- Security-hardened container configuration
+- Windows, Linux, and macOS security auditing
+- Streaming NDJSON log analysis
+- Interactive integrity monitoring and JSON reporting
+- 67 automated tests
+- Cross-platform and Docker CI
+- Tested with 100,000 synthetic Wazuh alerts
 
 **[Full CLI Documentation](cli/README.md)** | **[Changelog](cli/CHANGELOG.md)**
 

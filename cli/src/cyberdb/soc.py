@@ -4,44 +4,95 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-def load_events(filename):
-    path = Path(filename).expanduser()
-    content = path.read_text(encoding="utf-8-sig")
-
-    if not content.strip():
-        return []
-
-    try:
-        data = json.loads(content)
-        events = data if isinstance(data, list) else [data]
-
-    except json.JSONDecodeError:
-        events = [
-            json.loads(line)
-            for line in content.splitlines()
-            if line.strip()
-        ]
-
-    if not all(isinstance(event, dict) for event in events):
+def validate_event(event):
+    if not isinstance(event, dict):
         raise ValueError("Invalid event format.")
 
-    return events
+    return event
+
+
+def iter_events(filename):
+    path = Path(filename).expanduser()
+
+    with path.open(encoding="utf-8-sig") as stream:
+        first_line = None
+        first_number = 0
+
+        for number, line in enumerate(stream, start=1):
+            if line.strip():
+                first_line = line
+                first_number = number
+                break
+
+        if first_line is None:
+            return
+
+        # Preserve compatibility with standard JSON arrays.
+        if first_line.lstrip().startswith("["):
+            stream.seek(0)
+            data = json.load(stream)
+
+            for event in data:
+                yield validate_event(event)
+
+            return
+
+        # Detect newline-delimited JSON.
+        try:
+            first_event = json.loads(first_line)
+
+        except json.JSONDecodeError:
+            # Support a formatted, multiline JSON object.
+            stream.seek(0)
+            yield validate_event(json.load(stream))
+            return
+
+        yield validate_event(first_event)
+
+        for number, line in enumerate(
+            stream, start=first_number + 1
+        ):
+            if not line.strip():
+                continue
+
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                raise ValueError(
+                    f"Invalid JSON event on line {number}."
+                ) from None
+
+            yield validate_event(event)
+
+
+def load_events(filename):
+    # Backward-compatible helper for small files and tests.
+    return list(iter_events(filename))
 
 
 def summarize_windows(events):
-    counts = Counter(
-        str(event.get("Id", event.get("EventID", "Unknown")))
-        for event in events
-    )
-
     summary = {
-        "successful_logons": counts["4624"],
-        "failed_logons": counts["4625"],
-        "account_lockouts": counts["4740"],
-        "logoff_events": counts["4634"],
+        "successful_logons": 0,
+        "failed_logons": 0,
+        "account_lockouts": 0,
+        "logoff_events": 0,
+        "other_events": 0,
     }
 
-    summary["other_events"] = len(events) - sum(summary.values())
+    mapping = {
+        "4624": "successful_logons",
+        "4625": "failed_logons",
+        "4740": "account_lockouts",
+        "4634": "logoff_events",
+    }
+
+    for event in events:
+        event_id = str(
+            event.get("Id", event.get("EventID", "Unknown"))
+        )
+
+        category = mapping.get(event_id, "other_events")
+        summary[category] += 1
 
     return summary
 
@@ -82,31 +133,40 @@ def analyze_logs(filename, source="windows", report=None):
     if source not in ("windows", "wazuh"):
         raise ValueError(f"Unsupported log source: {source}")
 
-    events = load_events(filename)
+    total = 0
+
+    def counted_events():
+        nonlocal total
+
+        for event in iter_events(filename):
+            total += 1
+            yield event
+
+    if source == "windows":
+        summary = summarize_windows(counted_events())
+    else:
+        summary = summarize_wazuh(counted_events())
 
     results = {
         "schema_version": 1,
         "tool": "CyberDB SOC Log Analyzer",
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "source": source,
-        "total_events": len(events),
+        "total_events": total,
+        "summary": summary,
     }
 
     print("\n=== CyberDB SOC Log Analyzer ===\n")
     print(f"Source: {source.upper()}")
-    print(f"Total events: {len(events)}")
+    print(f"Total events: {total}")
 
     if source == "windows":
-        summary = summarize_windows(events)
-
         print("\n--- Authentication Summary ---")
 
         for key, count in summary.items():
             print(f"{key.replace('_', ' ').title()}: {count}")
 
     else:
-        summary = summarize_wazuh(events)
-
         print("\n--- Wazuh Alert Severity ---")
 
         for level, count in summary["severity_breakdown"].items():
@@ -114,8 +174,6 @@ def analyze_logs(filename, source="windows", report=None):
 
         print(f"\nHighest severity: {summary['highest_severity']}")
         print(f"Unknown severity: {summary['unknown_severity']}")
-
-    results["summary"] = summary
 
     if report:
         report_path = Path(report).expanduser().resolve()

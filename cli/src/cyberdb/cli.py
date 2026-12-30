@@ -9,7 +9,7 @@ from cyberdb.audit import run_audit
 from cyberdb.soc import analyze_logs
 from cyberdb.dashboard import run_dashboard
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 
 def main():
