@@ -1,4 +1,4 @@
-name: CyberDB Supply Chain SBOM
+name: CyberDB Supply Chain Security
 
 on:
   push:
@@ -21,26 +21,66 @@ on:
 permissions:
   contents: read
 
+env:
+  TRIVY_IMAGE: aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
+
 jobs:
-  generate-sbom:
+  supply-chain-security:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout CyberDatabase
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           sparse-checkout: |
             cli
+            education
+            certifications
+            training
+            knowledge-base
+            cheatsheets
+            roadmap
+            blue-team
+            cloud-security
+            hardware
+            homelab
+            reports
+            templates
+            labs
 
       - name: Build CyberDB image
         run: |
-          docker build -t cyberdb:sbom -f cli/Dockerfile cli
-          mkdir -p artifacts
+          docker build --pull -t cyberdb:security -f cli/Dockerfile cli
+          mkdir -p artifacts image
+
+      - name: Record build metadata
+        run: |
+          echo "Commit: $(git rev-parse HEAD)" > artifacts/build-info.txt
+
+          docker image inspect cyberdb:security \
+            --format 'Image ID: {{.Id}}' \
+            >> artifacts/build-info.txt
+
+          echo "Scanner: $TRIVY_IMAGE" >> artifacts/build-info.txt
+          echo "Timestamp: $(date -u +%FT%TZ)" >> artifacts/build-info.txt
+
+      - name: Test hardened container
+        run: |
+          docker run --rm \
+            --network none \
+            --read-only \
+            --tmpfs /tmp \
+            --cap-drop ALL \
+            --security-opt no-new-privileges:true \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/repository,readonly" \
+            --workdir /repository \
+            --entrypoint python \
+            cyberdb:security \
+            -m unittest discover -s /repository/cli/tests -v
 
       - name: Generate SPDX SBOM
         uses: anchore/sbom-action@v0
         with:
-          image: cyberdb:sbom
+          image: cyberdb:security
           format: spdx-json
           output-file: artifacts/cyberdb.spdx.json
           upload-artifact: false
@@ -56,33 +96,80 @@ jobs:
               data = json.load(file)
 
           assert data["spdxVersion"].startswith("SPDX-")
-          assert isinstance(data["packages"], list)
-          assert len(data["packages"]) > 0
           assert any(
               package.get("name", "").lower() == "cyberdb"
               for package in data["packages"]
           )
 
           print("SBOM validation passed.")
-          print(f"Packages identified: {len(data['packages'])}")
           PY
 
-      - name: Record build metadata
+      - name: Download vulnerability database
         run: |
-          echo "Commit: $(git rev-parse HEAD)" > artifacts/build-info.txt
+          docker pull "$TRIVY_IMAGE"
 
-          docker image inspect cyberdb:sbom \
-            --format 'Image ID: {{.Id}}' \
-            >> artifacts/build-info.txt
+          docker volume create cyberdb-trivy-cache
+
+          docker run --rm \
+            --mount "type=volume,source=cyberdb-trivy-cache,target=/root/.cache/trivy" \
+            "$TRIVY_IMAGE" image --download-db-only
+
+      - name: Export CyberDB image
+        run: docker save cyberdb:security -o image/cyberdb.tar
+
+      - name: Offline vulnerability assessment
+        run: |
+          docker run --rm --network none \
+            --mount "type=volume,source=cyberdb-trivy-cache,target=/root/.cache/trivy" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/image,target=/scan,readonly" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/artifacts,target=/reports" \
+            "$TRIVY_IMAGE" image \
+            --input /scan/cyberdb.tar \
+            --scanners vuln \
+            --skip-db-update \
+            --skip-java-db-update \
+            --offline-scan \
+            --format json \
+            --output /reports/vulnerabilities.json
 
       - name: Generate artifact checksums
         working-directory: artifacts
-        run: sha256sum cyberdb.spdx.json build-info.txt > SHA256SUMS
+        run: sha256sum cyberdb.spdx.json vulnerabilities.json build-info.txt > SHA256SUMS
+
+      - name: Enforce vulnerability threshold
+        run: |
+          python3 - <<'PY'
+          import json
+          from collections import Counter
+
+          with open("artifacts/vulnerabilities.json") as file:
+              data = json.load(file)
+
+          results = data.get("Results")
+
+          if not isinstance(results, list) or not results:
+              raise SystemExit("Invalid vulnerability report.")
+
+          counts = Counter(
+              item.get("Severity", "UNKNOWN")
+              for result in results
+              for item in (result.get("Vulnerabilities") or [])
+          )
+
+          for severity in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "UNKNOWN"):
+              print(f"{severity}: {counts[severity]}")
+
+          if counts["CRITICAL"] or counts["HIGH"]:
+              raise SystemExit("Security gate failed.")
+
+          print("Security gate passed.")
+          PY
 
       - name: Upload supply chain artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cyberdb-sbom-${{ github.run_id }}-${{ github.run_attempt }}
+          name: cyberdb-security-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/
           retention-days: 90
           if-no-files-found: error

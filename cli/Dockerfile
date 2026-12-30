@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM python:3.12-alpine
 
 LABEL org.opencontainers.image.title="CyberDB CLI"
 LABEL org.opencontainers.image.source="https://github.com/m4ckDev/CyberDatabase"
@@ -13,9 +13,10 @@ WORKDIR /app
 COPY pyproject.toml LICENSE NOTICE ./
 COPY src/ ./src/
 
-RUN python -m pip install --no-cache-dir . \
-    && groupadd --gid 10001 cyberdb \
-    && useradd --uid 10001 --gid 10001 --create-home cyberdb \
+RUN apk upgrade --no-cache \
+    && python -m pip install --no-cache-dir . \
+    && addgroup -g 10001 cyberdb \
+    && adduser -D -u 10001 -G cyberdb cyberdb \
     && mkdir -p /workspace /repository /reports \
     && chown cyberdb:cyberdb /workspace /reports
 
