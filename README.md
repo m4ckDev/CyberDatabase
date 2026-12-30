@@ -20,7 +20,7 @@ CyberDatabase is the central m4ckDev repository for cybersecurity work. It combi
 
 The official command-line interface for CyberDatabase.
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Version](https://img.shields.io/badge/version-0.2.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![CLI Tests](https://github.com/m4ckDev/CyberDatabase/actions/workflows/cyberdb-cli.yml/badge.svg)
 
@@ -36,15 +36,29 @@ python -m pip install -e ./cli
 
 | Command | Description |
 |---|---|
-| `cyberdb --help` | Display available commands |
 | `cyberdb version` | Display current version |
-| `cyberdb doctor` | Check system dependencies |
+| `cyberdb doctor` | System diagnostics |
 | `cyberdb tools` | Browse security resources |
 | `cyberdb labs` | Discover training labs |
 | `cyberdb learn` | Browse educational resources |
-| `cyberdb search "Linux"` | Search the knowledge base |
+| `cyberdb search` | Search the knowledge base |
+| `cyberdb hash` | Generate and verify file hashes |
+| `cyberdb baseline` | Directory integrity monitoring |
+| `cyberdb audit` | Windows security auditing |
+| `cyberdb logs` | Windows and Wazuh log analysis |
 
-**[Full CLI Documentation](cli/README.md)**
+### What's New in v0.2.0
+
+- SHA-256 and SHA-512 file integrity verification
+- Directory integrity monitoring and change detection
+- Windows security configuration audits
+- Windows authentication event analysis
+- Wazuh alert severity analysis
+- Structured JSON reporting
+- Configurable repository discovery
+- 38 automated tests
+
+**[Full CLI Documentation](cli/README.md)** | **[Changelog](cli/CHANGELOG.md)**
 
 ---
 
