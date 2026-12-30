@@ -1,0 +1,35 @@
+services:
+  cyberdb:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: cyberdb:dev
+
+    environment:
+      CYBERDB_ROOT: /repository
+
+    working_dir: /repository
+
+    volumes:
+      - ../:/repository:ro
+      - cyberdb-reports:/reports
+
+    network_mode: none
+
+    read_only: true
+
+    tmpfs:
+      - /tmp
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    stdin_open: true
+    tty: true
+
+volumes:
+  cyberdb-reports:
