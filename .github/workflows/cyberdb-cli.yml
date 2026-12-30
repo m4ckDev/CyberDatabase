@@ -26,6 +26,22 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            cli
+            education
+            certifications
+            training
+            knowledge-base
+            cheatsheets
+            roadmap
+            blue-team
+            cloud-security
+            hardware
+            homelab
+            reports
+            templates
+            labs
 
       - uses: actions/setup-python@v5
         with:
