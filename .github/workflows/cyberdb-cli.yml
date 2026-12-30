@@ -52,3 +52,37 @@ jobs:
 
       - name: Run tests
         run: python -m unittest discover -s cli/tests -v
+
+      - name: Windows audit smoke test
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $output = cyberdb audit
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "Windows audit failed."
+          }
+
+          if (-not ($output -match "Windows Firewall")) {
+            throw "Windows audit output missing."
+          }
+
+      - name: Linux audit smoke test
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          output="$(cyberdb audit)"
+          grep -Fq "Linux Environment" <<< "$output"
+          grep -Fq "Kernel Security Settings" <<< "$output"
+          grep -Fq "Audit complete" <<< "$output"
+
+      - name: macOS audit smoke test
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          output="$(cyberdb audit)"
+          grep -Fq "macOS Security Controls" <<< "$output"
+          grep -Fq "FileVault" <<< "$output"
+          grep -Fq "Gatekeeper" <<< "$output"
+          grep -Fq "System Integrity Protection" <<< "$output"
+          grep -Fq "Application Firewall" <<< "$output"

@@ -7,8 +7,9 @@ from cyberdb.integrity import hash_file
 from cyberdb.baseline import create_baseline, check_baseline
 from cyberdb.audit import run_audit
 from cyberdb.soc import analyze_logs
+from cyberdb.dashboard import run_dashboard
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 
 
 def main():
@@ -31,6 +32,7 @@ def main():
     commands.add_parser("learn", help="Browse learning paths")
     commands.add_parser("doctor", help="Check system dependencies")
     commands.add_parser("audit", help="Audit local security settings")
+    commands.add_parser("dashboard", help="Open interactive dashboard")
 
     search_parser = commands.add_parser(
         "search", help="Search knowledge base"
@@ -91,6 +93,8 @@ def main():
             print(f"CyberDB v{VERSION}")
         elif args.command == "doctor":
             run_doctor()
+        elif args.command == "dashboard":
+            return run_dashboard()
         elif args.command == "audit":
             return run_audit()
         elif args.command == "learn":

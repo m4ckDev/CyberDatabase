@@ -2,6 +2,60 @@
 
 
 
+\## v0.3.0
+
+
+
+\### Added
+
+
+
+\- Docker image and Docker Compose integration.
+
+\- Non-root, network-isolated container execution.
+
+\- Interactive terminal security dashboard.
+
+\- Responsive single-column and two-column layouts.
+
+\- Terminal color support.
+
+\- Interactive integrity baseline management.
+
+\- Dashboard JSON reporting.
+
+\- Linux security configuration auditing.
+
+\- macOS security configuration auditing.
+
+\- Native security audit smoke tests.
+
+\- Dedicated Docker CI workflow.
+
+\- Streaming NDJSON log analysis.
+
+
+
+\### Improved
+
+
+
+\- Large Wazuh log processing.
+
+\- Memory efficiency during NDJSON analysis.
+
+\- Malformed log error reporting.
+
+\- Cross-platform security coverage.
+
+\- Container deployment workflow.
+
+\- Automated test coverage from 38 to 67 tests.
+
+\- Installation and command documentation.
+
+
+
 \## v0.2.0
 
 
@@ -77,3 +131,4 @@
 \- Cross-platform GitHub Actions workflow.
 
 \- Installation documentation.
+

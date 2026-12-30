@@ -1,0 +1,72 @@
+name: CyberDB Docker Tests
+
+on:
+  push:
+    paths:
+      - "cli/**"
+      - ".github/workflows/cyberdb-docker.yml"
+  pull_request:
+    paths:
+      - "cli/**"
+      - ".github/workflows/cyberdb-docker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            cli
+            education
+            certifications
+            training
+            knowledge-base
+            cheatsheets
+            roadmap
+            blue-team
+            cloud-security
+            hardware
+            homelab
+            reports
+            templates
+            labs
+
+      - name: Build Docker image
+        run: docker build -t cyberdb:ci -f cli/Dockerfile cli
+
+      - name: Test container version
+        run: docker run --rm --network none cyberdb:ci version
+
+      - name: Verify non-root execution
+        run: |
+          docker run --rm --network none \
+            --entrypoint python cyberdb:ci \
+            -c "import os; assert os.getuid() != 0"
+
+      - name: Test repository access
+        run: |
+          docker run --rm --network none \
+            --read-only \
+            --cap-drop ALL \
+            --security-opt no-new-privileges:true \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/repository,readonly" \
+            cyberdb:ci learn
+
+      - name: Test interactive dashboard
+        run: |
+          printf '0\n' | docker run --rm -i \
+            --network none cyberdb:ci dashboard
+
+      - name: Validate Docker Compose
+        run: docker compose -f cli/compose.yaml config --quiet
+
+      - name: Test Docker Compose
+        run: |
+          docker compose -f cli/compose.yaml build
+          docker compose -f cli/compose.yaml run --rm -T cyberdb version
