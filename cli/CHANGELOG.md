@@ -2,7 +2,7 @@
 
 
 
-\## v0.2.0 — Pending Release
+\## v0.2.0
 
 
 

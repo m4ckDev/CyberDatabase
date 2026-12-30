@@ -199,7 +199,7 @@ Python 3.10, 3.12, and 3.14.
 - Log files are currently loaded into memory.
 - Integrity baselines are not cryptographically signed.
 - Existing report and baseline files are not overwritten.
-- Cross-platform verification for v0.2.0 is pending CI.
+- Cross-platform CI verification passed for v0.2.0.
 
 ## Roadmap
 
