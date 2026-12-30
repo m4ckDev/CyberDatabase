@@ -33,3 +33,12 @@ secrets.yml
 secrets.yaml
 .DS_Store
 Thumbs.db
+
+# CyberDB Python CLI
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+cli/build/
+cli/dist/

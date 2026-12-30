@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cyberdb"
+version = "0.1.0"
+description = "CyberDatabase command-line interface"
+requires-python = ">=3.10"
+authors = [{name = "m4ckDev"}]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/m4ckDev/CyberDatabase"
+Repository = "https://github.com/m4ckDev/CyberDatabase"
+
+[project.scripts]
+cyberdb = "cyberdb.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

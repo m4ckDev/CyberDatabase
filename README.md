@@ -16,6 +16,38 @@
 
 CyberDatabase is the central m4ckDev repository for cybersecurity work. It combines original projects, scripts, labs, defensive and offensive-security references, threat intelligence, automation, AI/security tooling, training material, CyberDeck development, hardware references, a maintained HackTricks source mirror, curated external security-research sources, and direct-link resource directories for training and personal security.
 
+## CyberDB CLI
+
+The official command-line interface for CyberDatabase.
+
+![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![CLI Tests](https://github.com/m4ckDev/CyberDatabase/actions/workflows/cyberdb-cli.yml/badge.svg)
+
+### Quick Start
+
+```bash
+git clone https://github.com/m4ckDev/CyberDatabase.git
+cd CyberDatabase
+python -m pip install -e ./cli
+```
+
+### Available Commands
+
+| Command | Description |
+|---|---|
+| `cyberdb --help` | Display available commands |
+| `cyberdb version` | Display current version |
+| `cyberdb doctor` | Check system dependencies |
+| `cyberdb tools` | Browse security resources |
+| `cyberdb labs` | Discover training labs |
+| `cyberdb learn` | Browse educational resources |
+| `cyberdb search "Linux"` | Search the knowledge base |
+
+**[Full CLI Documentation](cli/README.md)**
+
+---
+
 ## Start here: Cybersecurity learning portfolio
 
 **[Master Cybersecurity Roadmap (2027–2030)](ROADMAP.md)** — the single baseline for degree coursework, A+/Network+/Security+, TryHackMe, AWS, OffSec and portfolio development.
@@ -243,4 +275,3 @@ Third-party material remains subject to its original license and attribution req
 **Built and maintained by [m4ckDev](https://github.com/m4ckDev)**
 
 </div>
-
