@@ -110,6 +110,7 @@ All targets are planned unless verified. The portfolio uses original, sanitized 
 | `wifi-sentinel/` | Wireless/network monitoring project |
 | `replit-cyberops/` | Cyber operations development material |
 | `cheatsheets/` | Fast command, protocol and tool references |
+| [`pentesting/`](pentesting/) | Authorized security assessment references, lab safety, evidence and reporting |
 | `docs/` | CyberDatabase documentation |
 | `knowledge-base/` | Original and expanded CyberDatabase cybersecurity field manual |
 | `Metasploit/` | Dedicated Metasploit knowledge base and lab documentation |
