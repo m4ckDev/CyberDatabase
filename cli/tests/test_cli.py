@@ -15,7 +15,7 @@ class TestCyberDB(unittest.TestCase):
         return result.stdout
 
     def test_version(self):
-        self.assertIn("0.3.0", self.run_command("version"))
+        self.assertIn("0.4.0", self.run_command("version"))
 
     def test_doctor(self):
         self.assertIn("System Diagnostics", self.run_command("doctor"))

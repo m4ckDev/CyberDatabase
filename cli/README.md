@@ -1,233 +1,196 @@
 # CyberDB CLI
 
-Cross-platform security operations and cybersecurity learning tools
-developed by m4ckDev.
+Open-source, cross-platform security operations and threat intelligence toolkit.
 
-![Version](https://img.shields.io/badge/version-0.3.0-blue)
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Version](https://img.shields.io/badge/version-0.4.0-blue)
+![License](https://img.shields.io/badge/License-Apache_2.0-blue)
 ![CLI Tests](https://github.com/m4ckDev/CyberDatabase/actions/workflows/cyberdb-cli.yml/badge.svg)
 ![Docker Tests](https://github.com/m4ckDev/CyberDatabase/actions/workflows/cyberdb-docker.yml/badge.svg)
+![Supply Chain](https://github.com/m4ckDev/CyberDatabase/actions/workflows/cyberdb-sbom.yml/badge.svg)
+
+## Overview
+
+CyberDB provides self-hosted defensive security utilities for SOC analysts,
+incident responders, IT administrators, and cybersecurity professionals.
 
 ## Features
 
 - Interactive terminal security dashboard
-- Docker and Docker Compose support
 - Cross-platform security auditing
-- System diagnostics
-- Security resource and learning catalogs
-- Knowledge base search
-- SHA-256 and SHA-512 hashing
-- File and directory integrity monitoring
-- Windows authentication event analysis
-- Wazuh alert analysis
-- Streaming NDJSON log processing
+- Hardened Alpine Docker container
+- File and directory integrity assessment
+- Windows and Wazuh SOC log analysis
+- Streaming NDJSON processing
+- SQLite threat intelligence database
+- Bulk IOC imports
+- MalwareBazaar hash metadata integration
+- Windows Credential Manager integration
+- Scheduled intelligence refresh support
+- Wazuh IOC correlation
+- Local file hash intelligence assessment
 - Structured JSON reporting
-- No runtime third-party Python dependencies
+- SPDX SBOM generation
+- Automated container vulnerability assessment
 
 ## Native Installation
-
-Requires Python 3.10 or later, Git, and pip.
 
 ```bash
 git clone https://github.com/m4ckDev/CyberDatabase.git
 cd CyberDatabase
 python -m pip install -e ./cli
-```
-
-Launch the interactive dashboard:
-
-```bash
 cyberdb dashboard
 ```
 
-## Docker Installation
+Optional Windows credential storage:
 
-Requires Docker with the Docker Compose plugin.
+```powershell
+python -m pip install -e "./cli[credentials]"
+```
+
+The default installation has no mandatory third-party Python runtime
+dependencies. Credential storage uses an optional dependency.
+
+## Docker Deployment
 
 ```bash
 docker compose -f cli/compose.yaml build
 docker compose -f cli/compose.yaml run --rm cyberdb dashboard
 ```
 
-Run individual commands:
+The default container configuration is non-root, read-only,
+network-isolated, and uses a persistent reports volume.
 
-```bash
-docker compose -f cli/compose.yaml run --rm cyberdb version
-docker compose -f cli/compose.yaml run --rm cyberdb audit
-docker compose -f cli/compose.yaml run --rm cyberdb hash README.md
-```
-
-### Container Security
-
-- Non-root execution
-- Read-only repository mount
-- Read-only container filesystem
-- Disabled runtime network access
-- Dropped Linux capabilities
-- Restricted privilege escalation
-- Persistent report storage
-
-Use `/repository` for repository inputs and `/reports` for
-generated reports and baselines.
-
-The container audits its Linux environment, not the host OS.
-Docker Compose volumes persist reports after container exit.
+Online threat feed refreshes are performed separately from offline
+container analysis.
 
 ## Command Reference
 
 | Command | Description |
 |---|---|
-| `cyberdb dashboard` | Interactive security console |
-| `cyberdb version` | Display version |
-| `cyberdb doctor` | System diagnostics |
-| `cyberdb tools` | Security resource catalog |
-| `cyberdb labs` | Training lab catalog |
-| `cyberdb learn` | Learning resources |
-| `cyberdb search` | Knowledge base search |
-| `cyberdb hash` | File hashing and verification |
-| `cyberdb baseline` | Directory integrity monitoring |
-| `cyberdb audit` | Local security configuration audit |
-| `cyberdb logs` | SOC log analysis |
+| cyberdb dashboard | Interactive security operations console |
+| cyberdb version | Display current version |
+| cyberdb doctor | System diagnostics |
+| cyberdb tools | Security resource catalog |
+| cyberdb labs | Training lab catalog |
+| cyberdb learn | Learning resources |
+| cyberdb search | Knowledge base search |
+| cyberdb hash | File hashing and verification |
+| cyberdb baseline | Directory integrity monitoring |
+| cyberdb audit | Cross-platform security auditing |
+| cyberdb logs | Windows and Wazuh log analysis |
+| cyberdb intel | Threat intelligence operations |
 
-## File Integrity
+## Threat Intelligence
 
-```bash
-cyberdb hash README.md
-cyberdb hash README.md --algorithm sha512
-cyberdb hash README.md --verify EXPECTED_HASH
-```
-
-## Directory Integrity Monitoring
-
-```bash
-cyberdb baseline create ./documents --output baseline.json
-cyberdb baseline check ./documents --file baseline.json
-cyberdb baseline check ./documents --file baseline.json --report integrity-report.json
-```
-
-Detects added, modified, and deleted files.
-
-Store baselines securely and reports outside monitored directories.
-
-## Cross-Platform Security Auditing
-
-```bash
-cyberdb audit
-```
-
-| Security control | Windows | Linux | macOS |
-|---|---|---|---|
-| Firewall-related status | Yes | Yes | Yes |
-| Microsoft Defender | Yes | — | — |
-| ASLR settings | — | Yes | — |
-| Symlink/hardlink protection | — | Yes | — |
-| Seccomp and NoNewPrivs | — | Yes | — |
-| FileVault | — | — | Yes |
-| Gatekeeper | — | — | Yes |
-| System Integrity Protection | — | — | Yes |
-
-Audits are read-only. Firewall service status on Linux does not
-verify firewall rules. Unavailable checks are reported as UNKNOWN.
-
-## SOC Log Analysis
-
-### Windows Events
-
-```bash
-cyberdb logs windows-events.json --source windows
-```
-
-### Wazuh Alerts
-
-```bash
-cyberdb logs alerts.json --source wazuh
-```
-
-### JSON Reports
-
-```bash
-cyberdb logs alerts.json --source wazuh --report soc-report.json
-```
-
-NDJSON files are processed one event at a time, reducing memory
-usage when analyzing large Wazuh alert files.
-
-Standard JSON arrays and multiline JSON objects remain supported
-but are loaded into memory.
-
-## Repository Configuration
+Create an operational intelligence database outside the repository.
 
 Windows PowerShell:
 
 ```powershell
-$env:CYBERDB_ROOT = "$HOME\CyberDatabase"
+$intelDir = Join-Path $env:LOCALAPPDATA "CyberDB"
+New-Item -ItemType Directory -Force $intelDir
+$intelDb = Join-Path $intelDir "intel.sqlite3"
+
+cyberdb intel --db $intelDb init
 ```
 
-Linux and macOS:
+### Intelligence Commands
 
-```bash
-export CYBERDB_ROOT="$HOME/CyberDatabase"
-```
-
-## Exit Codes
-
-| Code | Meaning |
+| Subcommand | Description |
 |---|---|
-| 0 | Command completed successfully |
-| 1 | Integrity mismatch, detected changes, or operational error |
-| 2 | Invalid command-line arguments |
+| init | Initialize a SQLite database |
+| status | Display intelligence statistics |
+| add | Add an approved indicator |
+| list | List stored indicators |
+| lookup | Perform exact indicator lookup |
+| import | Import a CSV indicator dataset |
+| refresh | Refresh MalwareBazaar hash metadata |
+| key-store | Store a feed key in Windows Credential Manager |
+| correlate | Correlate imported Wazuh alerts |
+| scan-files | Compare local file hashes with stored indicators |
 
-An audit or analysis completing successfully does not indicate
-that the system is secure or compliant.
+### Feed Configuration
 
-## Testing
+Store a MalwareBazaar API key securely on supported Windows installations:
 
-```bash
-python -m unittest discover -s cli/tests -v
+```powershell
+cyberdb intel --db $intelDb key-store
+cyberdb intel --db $intelDb refresh
+cyberdb intel --db $intelDb status
 ```
 
-Version 0.3.0 includes 67 automated tests, cross-platform
-CI, native security audit smoke tests, and Docker CI.
+Other environments can inject CYBERDB_MALWAREBAZAAR_KEY using
+their approved secrets manager.
 
-Final release CLI and Docker CI verification passed.
+Feed refreshes retrieve recent hash metadata only. Malware samples
+are not downloaded.
 
-## Current Limitations
+Organizations must verify provider licensing and usage terms.
 
-- Resource discovery requires a local CyberDatabase repository.
-- Security audits are informational, not compliance certifications.
-- SOC analysis currently processes exported logs, not live streams.
-- Integrity baselines are not cryptographically signed.
-- Reports and baselines are not overwritten.
-- Docker cannot audit host-specific security settings.
+### Local File Intelligence
 
-## Roadmap
+```powershell
+cyberdb intel --db $intelDb scan-files "$HOME/Downloads"
+```
 
-- [x] Core CLI
-- [x] Resource discovery
-- [x] File integrity monitoring
-- [x] Cross-platform security auditing
-- [x] SOC log analysis
-- [x] JSON reporting
-- [x] Interactive terminal dashboard
-- [x] Docker integration
-- [x] Streaming NDJSON processing
-- [ ] Interactive web portal
-- [ ] Threat intelligence dashboard
-- [ ] Standalone package distribution
-- [ ] Expanded defensive security toolkits
+Recursive assessment is optional.
 
-## Responsible Use
+Files are hashed locally and compared with approved SHA-256 indicators.
+The tool does not execute, upload, quarantine, or delete files.
 
-CyberDB supports cybersecurity education, defensive security,
-and authorized security research.
+A missing match is not evidence that a file is safe.
 
-Protect sensitive logs, baselines, and security reports.
+### Wazuh Correlation
+
+```powershell
+cyberdb intel --db $intelDb correlate "$intelDir/wazuh-alerts.json" --report "$intelDir/correlation.json"
+```
+
+Provide an authorized Wazuh JSON or NDJSON alert export.
+
+Correlation uses supported IP, domain, and SHA-256 fields.
+Matches require analyst review.
+
+## Security and Supply Chain
+
+- Apache 2.0 licensing for original CyberDB CLI software
+- Digest-pinned container base and vulnerability scanner images
+- Automated SPDX SBOM generation
+- Container vulnerability assessment
+- Critical and high-severity vulnerability gate
+- Artifact checksums and build metadata
+- Controlled container update process
+
+## Validation
+
+The existing regression suite contains 67 automated tests.
+
+New intelligence features have been exercised during local operation.
+Expanded automated coverage for these features remains in progress.
+
+Final v0.4.0 release CI verification is pending.
+
+## Limitations
+
+- Local file matching is not a replacement for antivirus or EDR.
+- Security auditing does not establish regulatory compliance.
+- Feed updates are limited to recent provider metadata.
+- Intelligence databases and reports are not encrypted by CyberDB.
+- Native secure credential storage currently supports Windows.
+- Docker intelligence storage is separate from native storage.
+- The Wazuh correlation engine awaits end-to-end live SOC validation.
+- Release artifact signing and fully reproducible builds remain planned.
+
+## Documentation
+
+- [Enterprise Deployment](../docs/ENTERPRISE_DEPLOYMENT.md)
+- [Container Update Policy](../docs/CONTAINER_UPDATE_POLICY.md)
+- [Security Policy](../SECURITY.md)
+- [Contribution Guidelines](../CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+- [License](LICENSE)
+- [Notice](NOTICE)
 
 ## Maintainer
 
-**m4ckDev**
-
-- GitHub: https://github.com/m4ckDev
-- Project: https://github.com/m4ckDev/CyberDatabase
-
-[Changelog](CHANGELOG.md) | [Return to CyberDatabase](../README.md)
+[m4ckDev](https://github.com/m4ckDev)

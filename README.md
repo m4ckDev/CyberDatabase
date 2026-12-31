@@ -16,15 +16,15 @@
 
 CyberDatabase is the central m4ckDev repository for cybersecurity work. It combines original projects, scripts, labs, defensive and offensive-security references, threat intelligence, automation, AI/security tooling, training material, CyberDeck development, hardware references, a maintained HackTricks source mirror, curated external security-research sources, and direct-link resource directories for training and personal security.
 
-## CyberDB CLI — Security Operations Console
+## CyberDB CLI — Enterprise Security Operations
 
-Practical, cross-platform cybersecurity utilities with an interactive
-terminal dashboard.
+A self-hosted, cross-platform defensive security and threat intelligence toolkit.
 
-![Version](https://img.shields.io/badge/version-0.3.0-blue)
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Version](https://img.shields.io/badge/version-0.4.0-blue)
+![License](https://img.shields.io/badge/License-Apache_2.0-blue)
 ![CLI Tests](https://github.com/m4ckDev/CyberDatabase/actions/workflows/cyberdb-cli.yml/badge.svg)
 ![Docker Tests](https://github.com/m4ckDev/CyberDatabase/actions/workflows/cyberdb-docker.yml/badge.svg)
+![Supply Chain](https://github.com/m4ckDev/CyberDatabase/actions/workflows/cyberdb-sbom.yml/badge.svg)
 
 ### Quick Start
 
@@ -35,42 +35,49 @@ python -m pip install -e ./cli
 cyberdb dashboard
 ```
 
-### Docker Deployment
+### Docker
 
 ```bash
 docker compose -f cli/compose.yaml build
 docker compose -f cli/compose.yaml run --rm cyberdb dashboard
 ```
 
-### Available Commands
+### Available Capabilities
 
-| Command | Description |
+| Command | Function |
 |---|---|
-| `cyberdb dashboard` | Interactive security console |
-| `cyberdb version` | Display current version |
-| `cyberdb doctor` | System diagnostics |
-| `cyberdb tools` | Browse security resources |
-| `cyberdb labs` | Discover training labs |
-| `cyberdb learn` | Browse educational resources |
-| `cyberdb search` | Search the knowledge base |
-| `cyberdb hash` | Generate and verify file hashes |
-| `cyberdb baseline` | Directory integrity monitoring |
-| `cyberdb audit` | Windows, Linux, and macOS security auditing |
-| `cyberdb logs` | Windows and Wazuh log analysis |
+| dashboard | Interactive security operations console |
+| version | Version information |
+| doctor | System diagnostics |
+| tools | Security resource catalog |
+| labs | Training lab discovery |
+| learn | Learning resources |
+| search | Knowledge base search |
+| hash | File integrity verification |
+| baseline | Directory integrity monitoring |
+| audit | Cross-platform security auditing |
+| logs | Windows and Wazuh log analysis |
+| intel | Threat intelligence and IOC assessment |
 
-### What's New in v0.3.0
+### What's New in v0.4.0
 
-- Interactive, responsive terminal dashboard
-- Docker and Docker Compose deployment
-- Security-hardened container configuration
-- Windows, Linux, and macOS security auditing
-- Streaming NDJSON log analysis
-- Interactive integrity monitoring and JSON reporting
-- 67 automated tests
-- Cross-platform and Docker CI
-- Tested with 100,000 synthetic Wazuh alerts
+- Apache 2.0 licensing for the original CLI
+- Security and contribution policies
+- Hardened Alpine container
+- Software Bill of Materials generation
+- Automated vulnerability assessment and security gate
+- Persistent SQLite intelligence database
+- Approved MalwareBazaar hash metadata ingestion
+- Secure Windows credential storage
+- Scheduled threat intelligence updates
+- Local file intelligence assessment
+- Wazuh IOC correlation
+- Threat intelligence dashboard and JSON reporting
 
-**[Full CLI Documentation](cli/README.md)** | **[Changelog](cli/CHANGELOG.md)**
+**[CLI Documentation](cli/README.md)** |
+**[Enterprise Deployment](docs/ENTERPRISE_DEPLOYMENT.md)** |
+**[Changelog](cli/CHANGELOG.md)** |
+**[Security Policy](SECURITY.md)**
 
 ---
 

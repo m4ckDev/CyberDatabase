@@ -1,6 +1,39 @@
 \# CyberDB CLI Changelog
 
+## v0.4.0 — Pending Release
 
+### Added
+
+- Apache 2.0 licensing and attribution for the original CLI.
+- Security vulnerability disclosure and contribution policies.
+- Enterprise deployment documentation.
+- Automated SPDX SBOM generation.
+- Container vulnerability assessments and critical/high security gate.
+- Digest-pinned container base and scanner images.
+- Controlled container update policy.
+- SQLite threat intelligence database.
+- Bulk IOC CSV imports and transaction rollback.
+- MalwareBazaar hash metadata ingestion.
+- Optional Windows Credential Manager support.
+- Scheduled feed refresh configuration.
+- Intelligence database statistics and refresh history.
+- Wazuh IOC correlation engine.
+- Local file hash intelligence assessment.
+- Threat intelligence dashboard integration.
+
+### Improved
+
+- Migrated the container from Debian to patched Alpine.
+- Reduced unnecessary runtime components.
+- Added interactive dashboard result pauses.
+- Added live file assessment progress and cancellation.
+- Improved source attribution and operational data separation.
+
+### Limitations
+
+- Live Wazuh SOC verification remains pending.
+- Expanded automated intelligence test coverage remains planned.
+- Release signing and fully reproducible builds remain planned.
 
 \## v0.3.0
 
