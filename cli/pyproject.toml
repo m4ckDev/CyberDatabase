@@ -12,6 +12,9 @@ license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 dependencies = []
 
+[project.optional-dependencies]
+credentials = ["keyring>=25,<26"]
+
 [project.urls]
 Homepage = "https://github.com/m4ckDev/CyberDatabase"
 Repository = "https://github.com/m4ckDev/CyberDatabase"
