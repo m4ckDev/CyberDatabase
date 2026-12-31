@@ -8,6 +8,8 @@ services:
 
     environment:
       CYBERDB_ROOT: /repository
+      CYBERDB_INTEL_DB: /reports/intel.sqlite3
+      CYBERDB_OFFLINE: '1'
 
     working_dir: /repository
 

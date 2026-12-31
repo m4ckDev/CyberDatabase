@@ -1,5 +1,8 @@
+import json
 import os
+import sqlite3
 import sys
+from pathlib import Path
 
 from cyberdb import __version__
 from cyberdb.doctor import run_doctor
@@ -9,6 +12,9 @@ from cyberdb.integrity import hash_file
 from cyberdb.baseline import create_baseline, check_baseline
 from cyberdb.audit import run_audit
 from cyberdb.soc import analyze_logs
+from cyberdb.intel import database_status, import_indicators_csv
+from cyberdb.feeds import refresh_malwarebazaar
+from cyberdb.correlation import correlate_logs
 
 
 def colorize(text, code):
@@ -71,6 +77,12 @@ def show_menu():
     print("   [10] Create Directory Baseline")
     print("   [11] Verify Directory Baseline")
 
+    print(colorize("\n   THREAT INTELLIGENCE", "1;36"))
+    print("   [12] Intelligence Database Status")
+    print("   [13] Refresh Approved Feed")
+    print("   [14] Import IOC Dataset")
+    print("   [15] Correlate Wazuh Alerts")
+
     print("\n   [0] Exit")
     print(f"\n{line}")
 
@@ -124,6 +136,53 @@ def dashboard_check_baseline():
         print("Directory and baseline file are required.")
 
 
+def dashboard_intel_database():
+    configured = os.environ.get("CYBERDB_INTEL_DB")
+
+    if configured:
+        default = Path(configured)
+    elif os.environ.get("LOCALAPPDATA"):
+        default = Path(os.environ["LOCALAPPDATA"]) / "CyberDB" / "intel.sqlite3"
+    else:
+        default = Path.home() / ".cyberdb" / "intel.sqlite3"
+
+    value = input(f"IOC database [{default}] > ").strip()
+    return value or str(default)
+
+
+def dashboard_intel_status():
+    database = dashboard_intel_database()
+    print(json.dumps(database_status(database), indent=2))
+
+
+def dashboard_intel_refresh():
+    if os.environ.get("CYBERDB_OFFLINE") == "1":
+        print("Feed updates are disabled in offline mode.")
+        return
+
+    database = dashboard_intel_database()
+    print(json.dumps(refresh_malwarebazaar(database), indent=2))
+
+
+def dashboard_intel_import():
+    database = dashboard_intel_database()
+    filename = input("Approved IOC CSV file > ").strip()
+
+    if filename:
+        print(json.dumps(
+            import_indicators_csv(database, filename), indent=2
+        ))
+
+
+def dashboard_intel_correlate():
+    database = dashboard_intel_database()
+    filename = input("Wazuh alert export > ").strip()
+    report = input("JSON report path (optional) > ").strip()
+
+    if filename:
+        correlate_logs(database, filename, report or None)
+
+
 def run_dashboard():
     while True:
         show_menu()
@@ -173,6 +232,18 @@ def run_dashboard():
             elif choice == "11":
                 dashboard_check_baseline()
 
+            elif choice == "12":
+                dashboard_intel_status()
+
+            elif choice == "13":
+                dashboard_intel_refresh()
+
+            elif choice == "14":
+                dashboard_intel_import()
+
+            elif choice == "15":
+                dashboard_intel_correlate()
+
             else:
                 print(colorize("Invalid selection.", "31"))
 
@@ -180,5 +251,11 @@ def run_dashboard():
             print("\nClosing CyberDB console.")
             return 0
 
-        except (OSError, ValueError, KeyError) as error:
+        except (OSError, ValueError, KeyError, sqlite3.Error) as error:
             print(colorize(f"Error: {error}", "31"))
+
+        if sys.stdin.isatty() and sys.stdout.isatty():
+            try:
+                input("\nPress Enter to return to the menu...")
+            except (KeyboardInterrupt, EOFError):
+                return 0

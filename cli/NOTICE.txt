@@ -1,0 +1,8 @@
+CyberDB CLI
+Copyright 2026 m4ckDev
+
+Original CyberDB CLI software is licensed under
+the Apache License, Version 2.0.
+
+Third-party material elsewhere in the CyberDatabase
+repository retains its respective licensing terms.
